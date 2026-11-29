@@ -412,7 +412,7 @@ if(db){GONE.add(id);MS=MS.filter(m=>m.id!==id);stats();delRow(id)}}
 async function delRow(id){const {data,error}=await sb.from('saran').delete().eq('id',id).select('id');if(error||!data||!data.length){GONE.delete(id);toast('Gagal menghapus, coba lagi');loadMsgs(true)}}
 function stats(){const n=MS.length,rs=MS.filter(m=>m.rating),av=rs.length?rs.reduce((a,m)=>a+m.rating,0)/rs.length:0;
 $('#ist').innerHTML=(rs.length?`<span class="chp"><svg viewBox="0 0 24 24"><use href="#st"/></svg>${av.toFixed(1)} &middot; ${rs.length} rating</span>`:'')}
-function emptyMsg(){let l=0;try{l=+localStorage.getItem('ub-sr')||0}catch(e){}return Date.now()-l<DAY?'Belum ada pesan yang terbaca. Kamu baru mengirim saran dari perangkat ini, jadi kemungkinan aturan RLS di Supabase belum mengizinkan admin membaca. Jalankan file supabase-saran.sql.':'Belum ada pesan.'}
+function emptyMsg(){return 'Belum ada pesan'}
 function empty(){const L=$('#il'),has=$('.sw',L),e=$('.ie',L);if(has&&e)e.remove();else if(!has&&!e)L.insertAdjacentHTML('beforeend',`<div class="ie">${IC.env}<p>${emptyMsg()}</p></div>`);$('#ihn').style.display=has?'':'none'}
 function paintMsgs(first){const L=$('#il'),have=new Set($$('.sw',L).map(w=>w.dataset.id)),ids=new Set(MS.map(m=>m.id));
 if(first){L.innerHTML='';MS.forEach(m=>L.append(mk(m)));gsap.from($$('.sw',L).slice(0,10),{y:36,opacity:0,duration:.8,ease:'expo.out',stagger:.06,clearProps:'transform,opacity'})}
