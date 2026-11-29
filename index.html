@@ -151,6 +151,58 @@ body.in .av[data-n]:not([data-n=""])::after{content:"";position:absolute;top:-2p
 .modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(242,242,240,.92)}
 .cnt,.igl,.igi{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* ===== FIT HP: tidak bisa digeser ke samping ===== */
+html{overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom;-webkit-text-size-adjust:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{max-width:100%}
+#orbw,#stack{overflow:hidden;contain:paint}
+img,svg,video{max-width:100%}
+/* ===== pesan: potong teks + popup ===== */
+.sc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sc{cursor:pointer}
+.rm{display:block;margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rd)}
+.mp .tx{align-items:flex-start;text-align:left;gap:12px}
+.mp .mt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.mp .ss svg{width:22px;height:22px}
+.mf{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.65;user-select:text;-webkit-user-select:text}
+.mp .pn{margin-top:8px}
+/* ===== popup terkirim ===== */
+.sdn .tx{align-items:center;text-align:center}
+.ck{width:88px;height:88px;border-radius:50%;background:var(--wm);color:#fff;display:grid;place-items:center}
+.ck svg{width:46px;height:46px}
+.cp{stroke-dasharray:40;stroke-dashoffset:40;animation:ckd .6s .3s var(--ez) forwards}
+@keyframes ckd{to{stroke-dashoffset:0}}
+/* ===== layout HP ===== */
+@media(max-width:800px){
+.sec{padding:10vh 5vw}
+.sx{grid-template-columns:minmax(0,1fr);gap:4vh}.sx>*{min-width:0}
+.sf{width:100%}.sf textarea{min-height:140px}
+#team{padding-bottom:10vh}
+.rw.k .tw{width:min(62vw,240px)}
+.rw.p .tw{width:calc((100% - var(--g))/2);max-width:200px}
+.rw.m{grid-template-columns:repeat(var(--c),minmax(0,1fr))}
+.kl small,.lbl small{white-space:normal;letter-spacing:.2em}
+.kl small{text-align:center}
+.big{font-size:clamp(38px,12vw,72px)}
+.mm2 li{grid-template-columns:52px 1fr;padding-right:0}.mm2 li b{font-size:30px}
+.vt{font-size:20px}.mg p{font-size:16px}
+.ka{margin-top:8vh}
+.modal{padding:12px}
+.mb .tx{padding:28px 22px}
+.th3 span{width:46px;height:46px}
+.sf{border-radius:18px}
+}
+/* ===== 60fps di layar sentuh ===== */
+@media(hover:none){
+.mc{box-shadow:0 8px 14px -8px #0006,0 0 0 1px var(--ln);transform-style:flat}
+.mc:before{display:none}
+.mc .im,.ke .kc2 .im,.th3 span{transition:none}
+.mg .rev .im{inset:0;height:100%}
+.sc{will-change:auto}
+#bgfx{transform:translateZ(0)}
+.sw{content-visibility:auto;contain-intrinsic-size:auto 120px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="st" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol></svg>
 <p class="sr">Administrasi Publik 25 Umuslim - Unit B. Website kelas: anggota, visi misi, dan kegiatan.</p>
@@ -166,7 +218,7 @@ body.in .av[data-n]:not([data-n=""])::after{content:"";position:absolute;top:-2p
 <section id="keg" class="sec"><div class="lbl rv"><span class="ln2"></span><small>KEGIATAN</small></div><h2 class="big sp" id="kh"></h2><div class="bar"><button class="btn r ao" data-addk>+ Tambah kegiatan</button></div><div id="kl"></div></section>
 <section id="saran" class="sec"><div class="lbl rv"><span class="ln2"></span><small>KOTAK SARAN</small></div><div class="sx"><div><h2 class="big sp" id="sh"></h2><p class="sub rv">Punya masukan atau penilaian untuk kami? Tulis saja di sini. Tanpa nama, siapa pun boleh.</p></div><div class="sf rv" id="sf"><div><div class="rt" role="group" aria-label="Rating"><button type="button" aria-label="1 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="2 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="3 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="4 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="5 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button></div><p class="rl" id="rl">Ketuk bintang untuk menilai</p></div><label class="ta"><span class="sr">Saran</span><textarea id="sm" maxlength="500" rows="5" placeholder="Tulis saran kamu di sini..."></textarea><span class="cn" id="sn">0/500</span></label><div class="sb"><span class="an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Anonim, tanpa nama</span><button type="button" class="btn r" id="ss"><span>Kirim</span></button></div></div></div></section>
 <footer><small class="rv">SUDAH SAMPAI BAWAH</small><button class="up rv" id="up"><span class="ar">&uarr;</span><b>Kembali ke atas</b></button></footer></main>
-<div id="inb" data-lenis-prevent role="dialog" aria-label="Pesan masuk"><button type="button" class="ib" id="ibk" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="is"><div class="iw"><h2 class="ih">Pesan</h2><div class="ist" id="ist"></div><p class="ihn" id="ihn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10 7l-5 5 5 5"/></svg>Geser ke kiri untuk menghapus</p><div id="il"></div></div></div></div>
+<div id="inb" data-lenis-prevent role="dialog" aria-label="Pesan masuk"><button type="button" class="ib" id="ibk" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="is"><div class="iw"><h2 class="ih">Pesan</h2><div class="ist" id="ist"></div><p class="ihn" id="ihn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10 7l-5 5 5 5"/></svg>Ketuk untuk membaca penuh &middot; geser ke kiri untuk menghapus</p><div id="il"></div></div></div></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -236,7 +288,7 @@ $('#grid').innerHTML=(K?l('Komting')+`<div class="rw k">${c(K)}</div>`:'')+(P.le
 const dTop=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
 function teamAnim(){const cols=parseInt(getComputedStyle($('#grid')).getPropertyValue('--c'))||4;
 $$('.tw').forEach((el,i)=>{const st=()=>Math.max(dTop(el)-innerHeight*1.06,$('#spacer').offsetHeight-innerHeight*.28)+(i%cols)*innerHeight*.02;
-gsap.fromTo(el,{opacity:0,y:140,rotationX:-35,scale:.85,transformPerspective:900},{opacity:1,y:0,rotationX:0,scale:1,ease:'power3.out',scrollTrigger:{trigger:el,start:st,end:()=>st()+innerHeight*.5,scrub:HV?.6:.3,invalidateOnRefresh:true}})})}
+gsap.fromTo(el,(HV?{opacity:0,y:140,rotationX:-35,scale:.85,transformPerspective:900}:{opacity:0,y:50,scale:.94}),{opacity:1,y:0,...(HV?{rotationX:0}:{}),scale:1,ease:'power3.out',scrollTrigger:{trigger:el,start:st,end:()=>st()+innerHeight*.5,scrub:HV?.6:true,invalidateOnRefresh:true}})})}
 let htl;
 function heroAnim(){if(htl){htl.scrollTrigger&&htl.scrollTrigger.kill();htl.kill()}
 const s1=$('#s1'),s2=$('#s2'),H=innerHeight,fs=parseFloat(getComputedStyle(s1).fontSize),f2=parseFloat(getComputedStyle(s2).fontSize),
@@ -245,7 +297,7 @@ y1=-H/2+top+h1/2,y2=-H/2+top+h1+h2/2+4,total=top+h1+h2+14;
 gsap.set(s1,{xPercent:-50,yPercent:-50,y:0,scale:1});gsap.set(s2,{xPercent:-50,yPercent:-50,y:0,scale:1});gsap.set($$('#s2 i'),{yPercent:120});
 gsap.set('#sbg',{height:total+36,opacity:0});gsap.set('#tagw,#hint',{opacity:1,y:0});gsap.set('#orbw',{scale:1,opacity:1});
 document.documentElement.style.setProperty('--top',(total+40)+'px');
-htl=gsap.timeline({scrollTrigger:{trigger:'#spacer',start:'top top',end:'bottom top',scrub:.4}})
+htl=gsap.timeline({scrollTrigger:{trigger:'#spacer',start:'top top',end:'bottom top',scrub:HV?.4:true}})
 .to('#hint',{opacity:0,y:30,duration:.05},0).to('#tagw',{opacity:0,y:-30,duration:.08},0)
 .to('#orbw',{scale:2.2,opacity:0,duration:.7,ease:'none'},0)
 .to(s1,{y:y1,scale:k,duration:.3,ease:'power2.inOut'},0)
@@ -257,7 +309,7 @@ function renderVisi(anim){const ce=EDT?' contenteditable="true"':'';
 $('#visi').innerHTML=`<div class="lbl rv"><span class="ln2"></span><small>VISI &amp; MISI</small></div><div class="vm"><div><h2 class="big sp">${sp('Visi')}</h2><p class="vt rv"${ce} data-v="1" data-ph="Tulis visi...">${esc(S.v.visi)}</p></div><div class="mm2"><h2 class="big sp">${sp('Misi')}</h2><ol>${S.v.misi.map((m,i)=>`<li class="rv"><span class="ln2"></span><b>${String(i+1).padStart(2,'0')}</b><p${ce} data-m="${i}" data-ph="Tulis misi...">${esc(m)}</p><button class="ed2" data-delm="${i}" title="Hapus">&#10005;</button></li>`).join('')}</ol><button class="btn r ao" data-addm>+ Tambah misi</button></div></div>`;
 if(anim)reveal($('#visi'))}
 function figs(a){const ce=EDT?' contenteditable="true"':'';return a.ph.map((p,j)=>`<figure class="mg${j?'':' lead'}${j&&j%2?' alt':''}"><div class="rev"><div class="im" style="${sty(p.img,j+1)}"></div><div class="ac"><button data-rp="${j}" title="Ganti foto">&#8635;</button><button data-dp="${j}" title="Hapus foto">&#10005;</button></div></div><figcaption class="rv"><div><small>No. ${String(j+1).padStart(2,'0')}</small><h3${ce} data-f="h" data-j="${j}" data-ph="Judul foto">${esc(p.h)}</h3></div><p${ce} data-f="x" data-j="${j}" data-ph="Keterangan foto">${esc(p.x)}</p></figcaption></figure>`).join('')}
-let PT=[];function para(){PT.forEach(t=>t.kill());PT=[];$$('.mg .rev').forEach(r=>{const t=gsap.fromTo($('.im',r),{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom top',scrub:true}});t.scrollTrigger&&PT.push(t.scrollTrigger)})}
+let PT=[];function para(){PT.forEach(t=>t.kill());PT=[];if(!HV)return;$$('.mg .rev').forEach(r=>{const t=gsap.fromTo($('.im',r),{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom top',scrub:true}});t.scrollTrigger&&PT.push(t.scrollTrigger)})}
 function renderKeg(anim){const ce=EDT?' contenteditable="true"':'';
 $('#kl').innerHTML=S.k.length?S.k.map(a=>`<article class="ka" data-id="${a.id}"><header class="ah"><small class="rv"><span${ce} data-f="d" data-ph="Tanggal">${esc(a.d)}</span> &middot; ${a.ph.length} FOTO</small><h3 class="kh rv"${ce} data-f="t" data-ph="Judul kegiatan">${esc(a.t)}</h3></header>${figs(a)}<div class="ab ao"><button class="btn r" data-ap>+ Tambah foto</button><button class="btn" data-ad>Hapus kegiatan</button></div></article>`).join(''):'<p class="em">Belum ada kegiatan.</p>';
 if(anim)reveal($('#keg'));para()}
@@ -295,14 +347,14 @@ bt.onclick=async()=>{if(busy)return;const msg=ta.value.trim();
 if(!r&&!msg)return toast('Beri rating atau tulis saran dulu');
 let last=0;try{last=+localStorage.getItem('ub-sr')||0}catch(e){}
 if(Date.now()-last<60e3)return toast('Tunggu sebentar sebelum mengirim lagi');
-busy=true;bt.disabled=true;
+busy=true;bt.disabled=true;lb.textContent='Mengirim...';
 const {error}=await sb.from('saran').insert({rating:r||null,pesan:msg||null});
-busy=false;bt.disabled=false;
+busy=false;bt.disabled=false;lb.textContent='Kirim';
 if(error){console.error(error);return toast(dbErr(error,'Gagal mengirim'))}
 try{localStorage.setItem('ub-sr',Date.now())}catch(e){}
 r=0;paint(0);pr();lab.textContent=RL0;ta.value='';cn.textContent='0/'+ta.maxLength;
 lb.textContent='Terkirim';bt.classList.add('ok');gsap.delayedCall(2.4,()=>{lb.textContent='Kirim';bt.classList.remove('ok')});
-toast('Terima kasih! Saran terkirim secara anonim')}}
+sentPop()}}
 /* ===== ADMIN: PILIHAN (edit / pesan) ===== */
 let BC=0;
 function setBadge(n){BC=n||0;const a=$('.av');a.dataset.n=BC||'';const b=$('#pb');if(b)b.textContent=BC||''}
@@ -318,7 +370,7 @@ $('#po',b).onclick=async()=>{await doLogout();o.close();toast('Keluar dari mode 
 let MS=[],pollT,inbOpen=false;const GONE=new Set();
 const ago=t=>{const s=Math.max(0,(Date.now()-t)/1e3);return s<60?'Baru saja':s<3600?Math.floor(s/60)+' mnt lalu':Math.floor(s/3600)+' jam lalu'},left=t=>Math.max(0,1-(Date.now()-t)/DAY);
 function mk(m){const t=+new Date(m.created_at),r=m.rating,d=document.createElement('div');d.className='sw';d.dataset.id=m.id;d.dataset.t=t;
-d.innerHTML=`<div class="sd">${IC.trash}</div><article class="sc" tabindex="0"><div class="sh">${r?`<span class="ss" role="img" aria-label="${r} dari 5 bintang">${[1,2,3,4,5].map(n=>`<svg class="${n>r?'o':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg>`).join('')}</span>`:'<span class="nr">Tanpa rating</span>'}<time>${ago(t)}</time></div>${m.pesan?`<p>${esc(m.pesan)}</p>`:'<p class="mu">Hanya memberi rating.</p>'}<span class="sl"><i style="--k:${left(t)}"></i></span></article>`;
+d.innerHTML=`<div class="sd">${IC.trash}</div><article class="sc" tabindex="0" role="button" aria-haspopup="dialog"><div class="sh">${r?`<span class="ss" role="img" aria-label="${r} dari 5 bintang">${[1,2,3,4,5].map(n=>`<svg class="${n>r?'o':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg>`).join('')}</span>`:'<span class="nr">Tanpa rating</span>'}<time>${ago(t)}</time></div>${m.pesan?`<p>${esc(m.pesan)}</p>`:'<p class="mu">Hanya memberi rating.</p>'}${m.pesan&&m.pesan.length>110?'<span class="rm">Baca selengkapnya</span>':''}<span class="sl"><i style="--k:${left(t)}"></i></span></article>`;
 swipe(d);return d}
 function swipe(w){const f=$('.sc',w),bd=$('.sd',w),ic=$('.sd svg',w),sx=gsap.quickSetter(f,'x','px'),so=gsap.quickSetter(bd,'opacity'),si=gsap.quickSetter(ic,'scale');
 let x0=0,y0=0,dx=0,W=1,on=0,lk=0,pid=0,lx=0,lt=0,v=0,raf=0;
@@ -328,40 +380,57 @@ f.addEventListener('pointermove',e=>{if(!on||e.pointerId!==pid)return;const mx=e
 if(!lk){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lk=Math.abs(mx)>Math.abs(my)?1:2;if(lk===2){on=0;return}try{f.setPointerCapture(pid)}catch(_){}}
 const dt=e.timeStamp-lt;if(dt>0)v=(e.clientX-lx)/dt;lx=e.clientX;lt=e.timeStamp;
 dx=mx<0?mx:mx*.12;if(!raf)raf=requestAnimationFrame(paint)});
-const end=e=>{if(!on||e.pointerId!==pid)return;on=0;if(lk!==1)return;if(raf){cancelAnimationFrame(raf);raf=0}
+const end=e=>{if(!on||e.pointerId!==pid)return;on=0;if(lk===0&&e.type==='pointerup'&&Math.abs(e.clientX-x0)<8&&Math.abs(e.clientY-y0)<8){openMsg(w.dataset.id);return}if(lk!==1)return;if(raf){cancelAnimationFrame(raf);raf=0}
 if(dx<-W*.38||(v<-.55&&dx<-48))out(w,true);else{gsap.to(f,{x:0,duration:.55,ease:'expo.out'});gsap.to(bd,{opacity:0,duration:.4,ease:'expo.out'});gsap.to(ic,{scale:.6,duration:.4})}};
 f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
-f.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();out(w,true)}})}
+f.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();out(w,true)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();openMsg(w.dataset.id)}})}
 function out(w,db){if(w.dataset.x)return;w.dataset.x=1;w.style.pointerEvents='none';const f=$('.sc',w),bd=$('.sd',w),id=w.dataset.id;
 gsap.timeline({onComplete:()=>{w.remove();empty()}}).to(bd,{opacity:1,duration:.15},0).to(f,db?{x:-w.offsetWidth-24,duration:.4,ease:'power3.out'}:{opacity:0,duration:.35,ease:'power2.out'},0).to(w,{height:0,marginBottom:0,duration:.45,ease:'power3.inOut'},.15);
 if(db){GONE.add(id);MS=MS.filter(m=>m.id!==id);stats();delRow(id)}}
 async function delRow(id){const {data,error}=await sb.from('saran').delete().eq('id',id).select('id');if(error||!data||!data.length){GONE.delete(id);toast('Gagal menghapus, coba lagi');loadMsgs(true)}}
 function stats(){const n=MS.length,rs=MS.filter(m=>m.rating),av=rs.length?rs.reduce((a,m)=>a+m.rating,0)/rs.length:0;
 $('#ist').innerHTML=`<span class="chp">${n} pesan</span>`+(rs.length?`<span class="chp"><svg viewBox="0 0 24 24"><use href="#st"/></svg>${av.toFixed(1)} &middot; ${rs.length} rating</span>`:'')+`<span class="chp">Hilang otomatis 24 jam</span>`}
-function empty(){const L=$('#il'),has=$('.sw',L),e=$('.ie',L);if(has&&e)e.remove();else if(!has&&!e)L.insertAdjacentHTML('beforeend',`<div class="ie">${IC.env}<p>Belum ada pesan.</p></div>`);$('#ihn').style.display=has?'':'none'}
+function emptyMsg(){let l=0;try{l=+localStorage.getItem('ub-sr')||0}catch(e){}return Date.now()-l<DAY?'Belum ada pesan yang terbaca. Kamu baru mengirim saran dari perangkat ini, jadi kemungkinan aturan RLS di Supabase belum mengizinkan admin membaca. Jalankan file supabase-saran.sql.':'Belum ada pesan.'}
+function empty(){const L=$('#il'),has=$('.sw',L),e=$('.ie',L);if(has&&e)e.remove();else if(!has&&!e)L.insertAdjacentHTML('beforeend',`<div class="ie">${IC.env}<p>${emptyMsg()}</p></div>`);$('#ihn').style.display=has?'':'none'}
 function paintMsgs(first){const L=$('#il'),have=new Set($$('.sw',L).map(w=>w.dataset.id)),ids=new Set(MS.map(m=>m.id));
 if(first){L.innerHTML='';MS.forEach(m=>L.append(mk(m)));gsap.from($$('.sw',L).slice(0,10),{y:36,opacity:0,duration:.8,ease:'expo.out',stagger:.06,clearProps:'transform,opacity'})}
 else{$$('.sw',L).forEach(w=>{if(!ids.has(w.dataset.id))out(w,false)});MS.filter(m=>!have.has(m.id)).reverse().forEach(m=>{const w=mk(m);L.prepend(w);gsap.from(w,{y:-20,opacity:0,duration:.7,ease:'expo.out',clearProps:'transform,opacity'})})}
 stats();empty()}
 async function loadMsgs(first){if(!ADM)return;const cut=new Date(Date.now()-DAY).toISOString();
 if(first)sb.from('saran').delete().lt('created_at',cut).then(()=>{},()=>{});
-const {data,error}=await sb.from('saran').select('id,created_at,rating,pesan').gt('created_at',cut).order('created_at',{ascending:false}).limit(200);
+const {data:raw,error}=await sb.from('saran').select('*').order('created_at',{ascending:false,nullsFirst:true}).limit(200);
+const data=(raw||[]).map(m=>m.created_at?m:{...m,created_at:new Date().toISOString()}).filter(m=>Date.now()-new Date(m.created_at)<DAY);
 if(!inbOpen)return;if(error){toast(dbErr(error,'Gagal memuat pesan'));return}
-MS=(data||[]).filter(m=>!GONE.has(m.id));paintMsgs(first)}
+MS=(data||[]).map(m=>({...m,id:String(m.id)})).filter(m=>!GONE.has(m.id));paintMsgs(first)}
 function tick(){const now=Date.now();$$('#il .sw').forEach(w=>{if(w.dataset.x)return;const t=+w.dataset.t;if(now-t>=DAY){MS=MS.filter(m=>m.id!==w.dataset.id);out(w,false)}else{$('time',w).textContent=ago(t);$('.sl i',w).style.setProperty('--k',left(t))}});stats()}
 function openInbox(){if(inbOpen||!ADM)return;inbOpen=true;const p=$('#inb');$('#il').innerHTML='';$('#ist').innerHTML='';$('#ihn').style.display='none';$('.is',p).scrollTop=0;
 markSeen();setBadge(0);lenis&&lenis.stop();gsap.killTweensOf(p);gsap.set(p,{autoAlpha:1,yPercent:100});gsap.to(p,{yPercent:0,duration:.8,ease:'expo.out',clearProps:'transform'});
-loadMsgs(true);pollT=setInterval(()=>{tick();loadMsgs(false)},20000)}
+loadMsgs(true);pollT=setInterval(()=>{if(document.hidden)return;tick();loadMsgs(false)},20000)}
 function closeInbox(now){if(!inbOpen)return;inbOpen=false;clearInterval(pollT);markSeen();setBadge(0);lenis&&lenis.start();const p=$('#inb');gsap.killTweensOf(p);
 if(now)return void gsap.set(p,{autoAlpha:0});gsap.to(p,{yPercent:100,duration:.6,ease:'expo.inOut',onComplete:()=>gsap.set(p,{autoAlpha:0,clearProps:'transform'})})}
 $('#ibk').onclick=()=>closeInbox();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&inbOpen&&!$('.modal'))closeInbox()});
+/* ===== POPUP PESAN LENGKAP + TERKIRIM + REALTIME ===== */
+const stars=r=>r?`<span class="ss" role="img" aria-label="${r} dari 5 bintang">${[1,2,3,4,5].map(n=>`<svg class="${n>r?'o':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg>`).join('')}</span>`:'<span class="nr">Tanpa rating</span>';
+function openMsg(id){const m=MS.find(x=>x.id===id);if(!m||$('.modal'))return;const t=+new Date(m.created_at);
+let tm='';try{tm=new Date(t).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}catch(e){tm=new Date(t).toLocaleString()}
+const o=modal(`<div class="tx"><small>PESAN ANONIM</small>${stars(m.rating)}<time class="mt">${esc(tm)}</time><div class="mf">${m.pesan?esc(m.pesan):'Hanya memberi rating.'}</div><div class="pn"><button type="button" class="btn" id="mx">Tutup</button><button type="button" class="btn r" id="md">Hapus</button></div></div>`,'lm mp');
+$('#mx',o.b).onclick=o.close;
+$('#md',o.b).onclick=async()=>{if(!await ask('Hapus pesan ini?'))return;o.close();const w=$$('#il .sw').find(x=>x.dataset.id===id);if(w)out(w,true)}}
+function sentPop(){const o=modal(`<div class="tx"><div class="ck"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cp" d="M14 27l8 8 16-18"/></svg></div><h2 style="font-size:34px">Terkirim!</h2><p class="d">Terima kasih, saran kamu sudah masuk ke admin. Dikirim tanpa nama.</p><button type="button" class="btn r" id="sok">Oke</button></div>`,'lm sdn');
+gsap.from($('.ck',o.b),{scale:.3,opacity:0,duration:.8,ease:'back.out(2.2)',delay:.15});
+$('#sok',o.b).onclick=o.close;gsap.delayedCall(5,o.close)}
+let RT=null;
+function liveOn(){if(RT||!ADM)return;try{RT=sb.channel('saran-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'saran'},()=>{if(!ADM)return;inbOpen?loadMsgs(false):badge()}).subscribe()}catch(e){RT=null}}
+function liveOff(){if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!ADM)return;inbOpen?loadMsgs(false):badge()});
 /* ===== LOGIN ===== */
 let idleT;const IDLE=15*60*1000;
 function armIdle(){clearTimeout(idleT);if(ADM)idleT=setTimeout(async()=>{await doLogout();toast('Sesi admin berakhir karena tidak aktif')},IDLE)}
-['pointerdown','keydown','scroll','touchstart'].forEach(n=>addEventListener(n,armIdle,{passive:true}));
+let idleAt=0;const idleKick=()=>{const n=Date.now();if(n-idleAt<1500)return;idleAt=n;armIdle()};
+['pointerdown','keydown','scroll','touchstart'].forEach(n=>addEventListener(n,idleKick,{passive:true}));
 async function doLogout(){try{await sb.auth.signOut()}catch(e){}if(ADM)setAdm(false)}
-function mode(a,e){const ch=EDT!==(a&&e);ADM=a;EDT=a&&e;document.body.classList.toggle('in',ADM);document.body.classList.toggle('adm',EDT);armIdle();if(ch){renderVisi(false);renderKeg(false)}if(ADM)badge();else{setBadge(0);closeInbox(true)}}
+function mode(a,e){const ch=EDT!==(a&&e);ADM=a;EDT=a&&e;document.body.classList.toggle('in',ADM);document.body.classList.toggle('adm',EDT);armIdle();if(ch){renderVisi(false);renderKeg(false)}if(ADM){badge();liveOn()}else{setBadge(0);closeInbox(true);liveOff()}}
 function setAdm(v){mode(v,false)}
 async function restoreAdm(){try{const {data}=await sb.auth.getSession();if(data&&data.session&&data.session.user.email===ADMIN_EMAIL)setAdm(true);else if(data&&data.session)await sb.auth.signOut()}catch(e){}}
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ADM)setAdm(false)});
@@ -422,7 +491,7 @@ $('#s1').innerHTML=sp('UNIT B');$('#s2').innerHTML=sp('OUR TEAM');document.body.
 $('#kh').innerHTML=sp('Kegiatan')+' <span style="color:var(--rd)">'+sp('Kami')+'</span>';
 $('#sh').innerHTML=sp('Kotak')+' <span style="color:var(--rd)">'+sp('Saran')+'</span>';initSaran();
 ScrollTrigger.config({ignoreMobileResize:true});if(window.Lenis&&matchMedia('(hover:hover)').matches){lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-gsap.to('#pg',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+gsap.to('#pg',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:HV?.3:true}});
 buildTeam();renderVisi(true);renderKeg(true);reveal($('#saran'));reveal($('footer'));teamAnim();heroAnim();
 loadCloud();restoreAdm();
 ScrollTrigger.create({trigger:'#visi',start:'top 92%',onEnter:()=>gsap.to('#stack',{autoAlpha:0,duration:.4}),onLeaveBack:()=>gsap.to('#stack',{autoAlpha:1,duration:.4})});
