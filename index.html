@@ -203,7 +203,21 @@ img,svg,video{max-width:100%}
 #bgfx{transform:translateZ(0)}
 .sw{content-visibility:auto;contain-intrinsic-size:auto 120px}
 }
-</style></head><body>
+
+/* ===== polish & intro ===== */
+html{background:var(--bg);scrollbar-width:thin;scrollbar-color:#16130f40 transparent}
+::selection{background:var(--rd);color:#fff}
+:focus-visible{outline:2px solid var(--rd);outline-offset:3px}
+[contenteditable]:focus-visible{outline:0}
+body.boot #s1,body.boot #tagw,body.boot #hint,body.boot .orb,body.boot .av{visibility:hidden}
+.av{transition:background-color .3s var(--ez),color .3s var(--ez),box-shadow .3s var(--ez),opacity .8s var(--ez)}
+.orb{position:relative;will-change:transform,opacity}
+.orb:after{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(200,50,31,.12),transparent 62%);animation:orbf 8s ease-in-out infinite;will-change:transform;pointer-events:none}
+@keyframes orbf{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+@media(hover:hover){#sbg{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.modal{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+@media(hover:none){.mc{transition:transform .25s var(--ez)}.mc:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.orb:after,.hi svg,.up .ar{animation:none}}
+</style></head><body class="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="st" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol></svg>
 <p class="sr">Administrasi Publik 25 Umuslim - Unit B. Website kelas: anggota, visi misi, dan kegiatan.</p>
 <div id="bgfx"></div><div id="pg"></div><div id="glow"></div>
@@ -243,7 +257,7 @@ S.m=S.m||{};S.b=S.b||{};S.g=S.g||{};
 S.v=S.v||{visi:'Menjadi unit yang kompak, berintegritas, dan berkarya bersama untuk pelayanan publik yang lebih baik. (Klik teks ini saat mode admin untuk mengubah.)',misi:['Membangun kolaborasi yang saling menguatkan antar anggota.','Menjalankan kegiatan yang bermanfaat bagi kampus dan masyarakat.','Mendokumentasikan setiap langkah agar menjadi cerita yang berkesan.']};
 const lorem='Tulis keterangan foto di sini: apa yang terjadi, siapa yang terlibat, dan kesan dari momen ini.';
 S.k=S.k||[{id:'k1',t:'Kegiatan Pertama',d:'Tanggal kegiatan',ph:[{img:'',h:'Judul foto utama',x:lorem},{img:'',h:'Judul foto kedua',x:lorem},{img:'',h:'Judul foto ketiga',x:lorem}]}];
-function toast(t){const e=$('#toast');e.textContent=t;gsap.fromTo(e,{opacity:0,y:20},{opacity:1,y:0,duration:.4,yoyo:true,repeat:1,repeatDelay:2})}
+function toast(t){const e=$('#toast');e.textContent=t;gsap.killTweensOf(e);gsap.fromTo(e,{opacity:0,y:20},{opacity:1,y:0,duration:.4,yoyo:true,repeat:1,repeatDelay:2})}
 let saveTimer;
 const save=()=>{
   try{localStorage.setItem('ub-v2',JSON.stringify(S))}catch(e){toast('Penyimpanan lokal penuh, hapus beberapa foto')}
@@ -258,7 +272,9 @@ const save=()=>{
 async function loadCloud(){
   const {data,error}=await sb.from('unit_data').select('payload').eq('id','main').single();
   if(error||!data||!data.payload||!Object.keys(data.payload).length)return;
-  S={...S,...data.payload};
+  await introDone;
+  const nx={...S,...data.payload};if(JSON.stringify(nx)===JSON.stringify(S))return;
+  S=nx;
   S.m=S.m||{};S.b=S.b||{};S.g=S.g||{};
   S.v=S.v||{visi:'',misi:[]};
   S.k=S.k||[];
@@ -286,9 +302,9 @@ const c=n=>{const i=MEMBERS.indexOf(n);return `<div class="tw"><article class="m
 l=t=>`<div class="kl"><span></span><small>${t}</small><span></span></div>`;
 $('#grid').innerHTML=(K?l('Komting')+`<div class="rw k">${c(K)}</div>`:'')+(P.length?l('Bendahara &amp; Sekretaris')+`<div class="rw p">${P.map(c).join('')}</div>`:'')+l('Anggota')+`<div class="rw m">${R.map(c).join('')}</div>`}
 const dTop=e=>{let y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y};
-function teamAnim(){const cols=parseInt(getComputedStyle($('#grid')).getPropertyValue('--c'))||4;
+let TT=[];function teamAnim(){TT.forEach(t=>t.kill());TT=[];const cols=parseInt(getComputedStyle($('#grid')).getPropertyValue('--c'))||4;
 $$('.tw').forEach((el,i)=>{const st=()=>Math.max(dTop(el)-innerHeight*1.06,$('#spacer').offsetHeight-innerHeight*.28)+(i%cols)*innerHeight*.02;
-gsap.fromTo(el,(HV?{opacity:0,y:140,rotationX:-35,scale:.85,transformPerspective:900}:{opacity:0,y:50,scale:.94}),{opacity:1,y:0,...(HV?{rotationX:0}:{}),scale:1,ease:'power3.out',scrollTrigger:{trigger:el,start:st,end:()=>st()+innerHeight*.5,scrub:HV?.6:true,invalidateOnRefresh:true}})})}
+const tw=gsap.fromTo(el,(HV?{opacity:0,y:140,rotationX:-35,scale:.85,transformPerspective:900}:{opacity:0,y:50,scale:.94}),{opacity:1,y:0,...(HV?{rotationX:0}:{}),scale:1,ease:'power3.out',scrollTrigger:{trigger:el,start:st,end:()=>st()+innerHeight*.5,scrub:HV?.6:true,invalidateOnRefresh:true}});tw.scrollTrigger&&TT.push(tw.scrollTrigger)})}
 let htl;
 function heroAnim(){if(htl){htl.scrollTrigger&&htl.scrollTrigger.kill();htl.kill()}
 const s1=$('#s1'),s2=$('#s2'),H=innerHeight,fs=parseFloat(getComputedStyle(s1).fontSize),f2=parseFloat(getComputedStyle(s2).fontSize),
@@ -389,7 +405,7 @@ gsap.timeline({onComplete:()=>{w.remove();empty()}}).to(bd,{opacity:1,duration:.
 if(db){GONE.add(id);MS=MS.filter(m=>m.id!==id);stats();delRow(id)}}
 async function delRow(id){const {data,error}=await sb.from('saran').delete().eq('id',id).select('id');if(error||!data||!data.length){GONE.delete(id);toast('Gagal menghapus, coba lagi');loadMsgs(true)}}
 function stats(){const n=MS.length,rs=MS.filter(m=>m.rating),av=rs.length?rs.reduce((a,m)=>a+m.rating,0)/rs.length:0;
-$('#ist').innerHTML=`<span class="chp">${n} pesan</span>`+(rs.length?`<span class="chp"><svg viewBox="0 0 24 24"><use href="#st"/></svg>${av.toFixed(1)} &middot; ${rs.length} rating</span>`:'')+`<span class="chp">Hilang otomatis 24 jam</span>`}
+$('#ist').innerHTML=(rs.length?`<span class="chp"><svg viewBox="0 0 24 24"><use href="#st"/></svg>${av.toFixed(1)} &middot; ${rs.length} rating</span>`:'')}
 function emptyMsg(){let l=0;try{l=+localStorage.getItem('ub-sr')||0}catch(e){}return Date.now()-l<DAY?'Belum ada pesan yang terbaca. Kamu baru mengirim saran dari perangkat ini, jadi kemungkinan aturan RLS di Supabase belum mengizinkan admin membaca. Jalankan file supabase-saran.sql.':'Belum ada pesan.'}
 function empty(){const L=$('#il'),has=$('.sw',L),e=$('.ie',L);if(has&&e)e.remove();else if(!has&&!e)L.insertAdjacentHTML('beforeend',`<div class="ie">${IC.env}<p>${emptyMsg()}</p></div>`);$('#ihn').style.display=has?'':'none'}
 function paintMsgs(first){const L=$('#il'),have=new Set($$('.sw',L).map(w=>w.dataset.id)),ids=new Set(MS.map(m=>m.id));
@@ -424,6 +440,15 @@ let RT=null;
 function liveOn(){if(RT||!ADM)return;try{RT=sb.channel('saran-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'saran'},()=>{if(!ADM)return;inbOpen?loadMsgs(false):badge()}).subscribe()}catch(e){RT=null}}
 function liveOff(){if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!ADM)return;inbOpen?loadMsgs(false):badge()});
+/* ===== INTRO (satu timeline, hanya transform + opacity = 60fps) ===== */
+let introRes;const introDone=new Promise(r=>introRes=r);
+function intro(){const L=$$('#s1 i');
+gsap.timeline({defaults:{ease:'expo.out'},onComplete:()=>{gsap.set(L,{clearProps:'transform'});introRes()}})
+.fromTo('.orb',{scale:.55,opacity:0},{scale:1,opacity:.8,duration:2.2},0)
+.fromTo(L,{yPercent:120,rotationX:-70,transformOrigin:'50% 100%',transformPerspective:700},{yPercent:0,rotationX:0,duration:1.5,stagger:.07},.15)
+.fromTo('#tag',{opacity:0,y:18},{opacity:1,y:0,duration:1.2},.85)
+.fromTo('.hi',{opacity:0,y:18},{opacity:1,y:0,duration:1,clearProps:'transform'},1.25)
+.fromTo('.av',{opacity:0},{opacity:1,duration:.8,ease:'power2.out'},1.4)}
 /* ===== LOGIN ===== */
 let idleT;const IDLE=15*60*1000;
 function armIdle(){clearTimeout(idleT);if(ADM)idleT=setTimeout(async()=>{await doLogout();toast('Sesi admin berakhir karena tidak aktif')},IDLE)}
@@ -482,7 +507,7 @@ let last=null;const rs=()=>{if(last){gsap.to(last,{rotationX:0,rotationY:0,scale
 const HV=matchMedia('(hover:hover)').matches;
 HV&&document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(last&&last!==t)rs();
 if(!t||t.style.visibility==='hidden')return;last=t;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-gsap.to(t,{rotationY:(x-.5)*22,rotationX:(.5-y)*22,scale:1.05,transformPerspective:900,duration:.4,ease:'power2.out'});t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')});
+gsap.to(t,{rotationY:(x-.5)*22,rotationX:(.5-y)*22,scale:1.05,transformPerspective:900,duration:.4,ease:'power2.out',overwrite:'auto'});t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')});
 ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>e.pointerType!=='mouse'&&rs()));
 const gx=gsap.quickTo('#glow','x',{duration:.8}),gy=gsap.quickTo('#glow','y',{duration:.8});HV&&addEventListener('pointermove',e=>{gx(e.clientX);gy(e.clientY)});
 /* ===== INIT ===== */
@@ -490,13 +515,12 @@ try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
 $('#s1').innerHTML=sp('UNIT B');$('#s2').innerHTML=sp('OUR TEAM');document.body.classList.toggle('adm',ADM);gsap.set('#glow',{x:innerWidth/2,y:innerHeight/3});
 $('#kh').innerHTML=sp('Kegiatan')+' <span style="color:var(--rd)">'+sp('Kami')+'</span>';
 $('#sh').innerHTML=sp('Kotak')+' <span style="color:var(--rd)">'+sp('Saran')+'</span>';initSaran();
-ScrollTrigger.config({ignoreMobileResize:true});if(window.Lenis&&matchMedia('(hover:hover)').matches){lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ScrollTrigger.config({ignoreMobileResize:true,limitCallbacks:true});if(window.Lenis&&matchMedia('(hover:hover)').matches){lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 gsap.to('#pg',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:HV?.3:true}});
 buildTeam();renderVisi(true);renderKeg(true);reveal($('#saran'));reveal($('footer'));teamAnim();heroAnim();
 loadCloud();restoreAdm();
 ScrollTrigger.create({trigger:'#visi',start:'top 92%',onEnter:()=>gsap.to('#stack',{autoAlpha:0,duration:.4}),onLeaveBack:()=>gsap.to('#stack',{autoAlpha:1,duration:.4})});
-gsap.from($$('#s1 i'),{yPercent:120,rotationX:-80,transformOrigin:'50% 100%',stagger:.1,duration:1.4,ease:'expo.out'});
-gsap.from('#tag',{opacity:0,y:24,letterSpacing:'.08em',duration:1.5,delay:.9,ease:'expo.out'});gsap.from('.hi',{opacity:0,y:24,duration:1,delay:1.6});gsap.from('.orb',{scale:.3,opacity:0,duration:2,ease:'power3.out'});
+setTimeout(introRes,4500);
 let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{heroAnim();ScrollTrigger.refresh()},250)});
-(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{heroAnim();ScrollTrigger.refresh()});
+Promise.race([document.fonts&&document.fonts.ready||Promise.resolve(),new Promise(r=>setTimeout(r,2000))]).then(()=>{try{heroAnim();ScrollTrigger.refresh()}finally{document.body.classList.remove('boot');intro()}});
 </script></body></html>
