@@ -217,6 +217,12 @@ body.boot #s1,body.boot #tagw,body.boot #hint,body.boot .orb,body.boot .av{visib
 @media(hover:hover){#sbg{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.modal{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 @media(hover:none){.mc{transition:transform .25s var(--ez)}.mc:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.orb:after,.hi svg,.up .ar{animation:none}}
+
+.sb{justify-content:flex-end}
+html.lite .orb:after{animation:none}
+html.lite #sbg,html.lite .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .mc{box-shadow:0 4px 8px -6px #0006,0 0 0 1px var(--ln)}
+html.lite #glow{display:none}
 </style></head><body class="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="st" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol></svg>
 <p class="sr">Administrasi Publik 25 Umuslim - Unit B. Website kelas: anggota, visi misi, dan kegiatan.</p>
@@ -230,7 +236,7 @@ body.boot #s1,body.boot #tagw,body.boot #hint,body.boot .orb,body.boot .av{visib
 <section id="team"><div class="tg" id="grid"></div></section>
 <section id="visi" class="sec"></section>
 <section id="keg" class="sec"><div class="lbl rv"><span class="ln2"></span><small>KEGIATAN</small></div><h2 class="big sp" id="kh"></h2><div class="bar"><button class="btn r ao" data-addk>+ Tambah kegiatan</button></div><div id="kl"></div></section>
-<section id="saran" class="sec"><div class="lbl rv"><span class="ln2"></span><small>KOTAK SARAN</small></div><div class="sx"><div><h2 class="big sp" id="sh"></h2><p class="sub rv">Punya masukan atau penilaian untuk kami? Tulis saja di sini. Tanpa nama, siapa pun boleh.</p></div><div class="sf rv" id="sf"><div><div class="rt" role="group" aria-label="Rating"><button type="button" aria-label="1 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="2 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="3 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="4 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="5 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button></div><p class="rl" id="rl">Ketuk bintang untuk menilai</p></div><label class="ta"><span class="sr">Saran</span><textarea id="sm" maxlength="500" rows="5" placeholder="Tulis saran kamu di sini..."></textarea><span class="cn" id="sn">0/500</span></label><div class="sb"><span class="an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Anonim, tanpa nama</span><button type="button" class="btn r" id="ss"><span>Kirim</span></button></div></div></div></section>
+<section id="saran" class="sec"><div class="lbl rv"><span class="ln2"></span><small>KOTAK SARAN</small></div><div class="sx"><div><h2 class="big sp" id="sh"></h2><p class="sub rv">Punya masukan atau penilaian untuk kami? Tulis saja di sini.</p></div><div class="sf rv" id="sf"><div><div class="rt" role="group" aria-label="Rating"><button type="button" aria-label="1 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="2 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="3 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="4 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button><button type="button" aria-label="5 bintang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg></button></div><p class="rl" id="rl">Ketuk bintang untuk menilai</p></div><label class="ta"><span class="sr">Saran</span><textarea id="sm" maxlength="500" rows="5" placeholder="Tulis saran kamu di sini..."></textarea><span class="cn" id="sn">0/500</span></label><div class="sb"><button type="button" class="btn r" id="ss"><span>Kirim</span></button></div></div></div></section>
 <footer><small class="rv">SUDAH SAMPAI BAWAH</small><button class="up rv" id="up"><span class="ar">&uarr;</span><b>Kembali ke atas</b></button></footer></main>
 <div id="inb" data-lenis-prevent role="dialog" aria-label="Pesan masuk"><button type="button" class="ib" id="ibk" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="is"><div class="iw"><h2 class="ih">Pesan</h2><div class="ist" id="ist"></div><p class="ihn" id="ihn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10 7l-5 5 5 5"/></svg>Ketuk untuk membaca penuh &middot; geser ke kiri untuk menghapus</p><div id="il"></div></div></div></div>
 <div id="toast"></div>
@@ -430,10 +436,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&inbOpen&&!$('.modal'))closeI
 const stars=r=>r?`<span class="ss" role="img" aria-label="${r} dari 5 bintang">${[1,2,3,4,5].map(n=>`<svg class="${n>r?'o':''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#st"/></svg>`).join('')}</span>`:'<span class="nr">Tanpa rating</span>';
 function openMsg(id){const m=MS.find(x=>x.id===id);if(!m||$('.modal'))return;const t=+new Date(m.created_at);
 let tm='';try{tm=new Date(t).toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'})}catch(e){tm=new Date(t).toLocaleString()}
-const o=modal(`<div class="tx"><small>PESAN ANONIM</small>${stars(m.rating)}<time class="mt">${esc(tm)}</time><div class="mf">${m.pesan?esc(m.pesan):'Hanya memberi rating.'}</div><div class="pn"><button type="button" class="btn" id="mx">Tutup</button><button type="button" class="btn r" id="md">Hapus</button></div></div>`,'lm mp');
+const o=modal(`<div class="tx"><small>PESAN SARAN</small>${stars(m.rating)}<time class="mt">${esc(tm)}</time><div class="mf">${m.pesan?esc(m.pesan):'Hanya memberi rating.'}</div><div class="pn"><button type="button" class="btn" id="mx">Tutup</button><button type="button" class="btn r" id="md">Hapus</button></div></div>`,'lm mp');
 $('#mx',o.b).onclick=o.close;
 $('#md',o.b).onclick=async()=>{if(!await ask('Hapus pesan ini?'))return;o.close();const w=$$('#il .sw').find(x=>x.dataset.id===id);if(w)out(w,true)}}
-function sentPop(){const o=modal(`<div class="tx"><div class="ck"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cp" d="M14 27l8 8 16-18"/></svg></div><h2 style="font-size:34px">Terkirim!</h2><p class="d">Terima kasih, saran kamu sudah masuk ke admin. Dikirim tanpa nama.</p><button type="button" class="btn r" id="sok">Oke</button></div>`,'lm sdn');
+function sentPop(){const o=modal(`<div class="tx"><div class="ck"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cp" d="M14 27l8 8 16-18"/></svg></div><h2 style="font-size:34px">Terkirim!</h2><p class="d">Terima kasih, saran kamu sudah masuk ke admin.</p><button type="button" class="btn r" id="sok">Oke</button></div>`,'lm sdn');
 gsap.from($('.ck',o.b),{scale:.3,opacity:0,duration:.8,ease:'back.out(2.2)',delay:.15});
 $('#sok',o.b).onclick=o.close;gsap.delayedCall(5,o.close)}
 let RT=null;
@@ -442,8 +448,11 @@ function liveOff(){if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!ADM)return;inbOpen?loadMsgs(false):badge()});
 /* ===== INTRO (satu timeline, hanya transform + opacity = 60fps) ===== */
 let introRes;const introDone=new Promise(r=>introRes=r);
-function intro(){const L=$$('#s1 i');
-gsap.timeline({defaults:{ease:'expo.out'},onComplete:()=>{gsap.set(L,{clearProps:'transform'});introRes()}})
+function perfTune(ds){if(ds.length<20)return;const q=[...ds].sort((a,b)=>a-b),md=q[q.length>>1],sl=ds.filter(d=>d>24).length/ds.length;
+if(md<13)gsap.ticker.fps(60);
+if(sl>.25||md>22)document.documentElement.classList.add('lite')}
+function intro(){const L=$$('#s1 i'),ds=[];let lt=0;const probe=()=>{const n=performance.now();if(lt)ds.push(n-lt);lt=n};gsap.ticker.add(probe);
+gsap.timeline({defaults:{ease:'expo.out'},onComplete:()=>{gsap.ticker.remove(probe);perfTune(ds);gsap.set(L,{clearProps:'transform'});introRes()}})
 .fromTo('.orb',{scale:.55,opacity:0},{scale:1,opacity:.8,duration:2.2},0)
 .fromTo(L,{yPercent:120,rotationX:-70,transformOrigin:'50% 100%',transformPerspective:700},{yPercent:0,rotationX:0,duration:1.5,stagger:.07},.15)
 .fromTo('#tag',{opacity:0,y:18},{opacity:1,y:0,duration:1.2},.85)
