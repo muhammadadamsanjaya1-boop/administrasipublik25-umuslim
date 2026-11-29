@@ -375,7 +375,7 @@ busy=false;bt.disabled=false;lb.textContent='Kirim';
 if(error){console.error(error);return toast(dbErr(error,'Gagal mengirim'))}
 try{localStorage.setItem('ub-sr',Date.now())}catch(e){}
 r=0;paint(0);pr();lab.textContent=RL0;ta.value='';cn.textContent='0/'+ta.maxLength;
-lb.textContent='Terkirim';bt.classList.add('ok');gsap.delayedCall(2.4,()=>{lb.textContent='Kirim';bt.classList.remove('ok')});
+
 sentPop()}}
 /* ===== ADMIN: PILIHAN (edit / pesan) ===== */
 let BC=0;
@@ -439,9 +439,9 @@ let tm='';try{tm=new Date(t).toLocaleString('id-ID',{dateStyle:'full',timeStyle:
 const o=modal(`<div class="tx"><small>PESAN SARAN</small>${stars(m.rating)}<time class="mt">${esc(tm)}</time><div class="mf">${m.pesan?esc(m.pesan):'Hanya memberi rating.'}</div><div class="pn"><button type="button" class="btn" id="mx">Tutup</button><button type="button" class="btn r" id="md">Hapus</button></div></div>`,'lm mp');
 $('#mx',o.b).onclick=o.close;
 $('#md',o.b).onclick=async()=>{if(!await ask('Hapus pesan ini?'))return;o.close();const w=$$('#il .sw').find(x=>x.dataset.id===id);if(w)out(w,true)}}
-function sentPop(){const o=modal(`<div class="tx"><div class="ck"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cp" d="M14 27l8 8 16-18"/></svg></div><h2 style="font-size:34px">Terkirim!</h2><p class="d">Terima kasih, saran kamu sudah masuk ke admin.</p><button type="button" class="btn r" id="sok">Oke</button></div>`,'lm sdn');
+function sentPop(){const o=modal(`<div class="tx"><div class="ck"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cp" d="M14 27l8 8 16-18"/></svg></div><h2 style="font-size:38px">Terima kasih</h2></div>`,'lm sdn');
 gsap.from($('.ck',o.b),{scale:.3,opacity:0,duration:.8,ease:'back.out(2.2)',delay:.15});
-$('#sok',o.b).onclick=o.close;gsap.delayedCall(5,o.close)}
+gsap.delayedCall(3,o.close)}
 let RT=null;
 function liveOn(){if(RT||!ADM)return;try{RT=sb.channel('saran-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'saran'},()=>{if(!ADM)return;inbOpen?loadMsgs(false):badge()}).subscribe()}catch(e){RT=null}}
 function liveOff(){if(RT){try{sb.removeChannel(RT)}catch(e){}RT=null}}
